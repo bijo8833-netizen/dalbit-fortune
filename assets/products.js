@@ -59,5 +59,29 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', upsell); else upsell();
 
+  /* 고객 문의: 1:1 오픈채팅, 무료 운영 중에도 표시 */
+  function addCustomerContact() {
+    var footer = document.querySelector('footer .wrap') || document.querySelector('footer');
+    if (!footer || footer.querySelector('.customer-contact')) return;
+    var box = document.createElement('div');
+    box.className = 'customer-contact';
+    box.style.cssText = 'margin:16px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px';
+    var link = document.createElement('a');
+    link.href = 'https://open.kakao.com/o/sKDhrD3i';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '카카오톡 1:1 고객 문의';
+    link.style.cssText = 'display:inline-block;padding:12px 20px;border-radius:9px;background:#FEE500;color:#191919;font-weight:700;font-size:15px;text-decoration:none;line-height:1.5';
+    var note = document.createElement('span');
+    note.textContent = '결제·환불·서비스 이용 문의 (개인 사주 상담 제외)';
+    note.style.cssText = 'font-size:13px;line-height:1.6';
+    box.appendChild(link);
+    box.appendChild(note);
+    var nav = footer.querySelector('nav');
+    if (nav) nav.insertAdjacentElement('afterend', box); else footer.appendChild(box);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCustomerContact);
+  else addCustomerContact();
+
   global.PRODUCTS = { open: SALES_OPEN, list: P, byId: byId, card: card, locked: locked, won: won, off: off, LOCK: LOCK };
 })(window);
