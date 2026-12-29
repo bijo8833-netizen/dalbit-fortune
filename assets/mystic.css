@@ -206,3 +206,6 @@ dialog.pay::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 [hidden]{display:none!important}
 .sp-tip{flex-basis:100%;margin:2px 0 0;font-size:14px;line-height:1.6;color:#d9d3ea}
 .sp-tip b{color:var(--accent)}
+
+/* 유료 판매 준비 중: html에 sales-open이 없으면 유료 부분을 숨김 (assets/products.js 의 SALES_OPEN 으로 켜고 끔) */
+html:not(.sales-open) :is(a[href^="premium.html"],a[href="terms.html#refund"],.upsell,.locked,section[aria-labelledby="prem-h"],.tag.p,.biz,.paid-only){display:none!important}

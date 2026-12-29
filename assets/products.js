@@ -1,6 +1,10 @@
 /* 달빛운세 — 프리미엄 상품 목록과 결과 아래 권유 상자 */
 (function (global) {
   'use strict';
+  /* ▼ 유료 판매 스위치: 결제를 연결한 뒤 true 로 바꾸면 프리미엄 메뉴·가격·사업자 정보가 다시 보입니다. */
+  var SALES_OPEN = false;
+  if (SALES_OPEN) document.documentElement.classList.add('sales-open');
+  else if (document.body && document.body.getAttribute('data-page') === 'premium') location.replace('./');
   var P = [
     { id: 'newyear', em: 'newyear', name: '2027 신년운세 프리미엄', hook: '2027년, 내 돈과 인연은 몇 월에 움직일까?', price: 9900, sale: 6900, best: true,
       items: ['한 해를 꿰뚫는 핵심 키워드 3개', '1월~12월 달별 운세와 움직일 때·멈출 때', '재물·직장·애정·건강 깊이 풀이', '대운과 올해가 겹칠 때 생기는 흐름', '나만의 개운 습관과 행운 달력'],
@@ -36,7 +40,7 @@
   /* 무료 결과가 나오면 그 아래에 어울리는 프리미엄 상품을 붙인다 */
   function upsell() {
     var out = document.getElementById('out'), page = document.body.getAttribute('data-page');
-    if (!out) return;
+    if (!out || !SALES_OPEN) return;
     var p = P.filter(function (x) { return x.pages.indexOf(page) >= 0; })[0];
     if (!p) return;
     function add() {
@@ -55,5 +59,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', upsell); else upsell();
 
-  global.PRODUCTS = { list: P, byId: byId, card: card, locked: locked, won: won, off: off, LOCK: LOCK };
+  global.PRODUCTS = { open: SALES_OPEN, list: P, byId: byId, card: card, locked: locked, won: won, off: off, LOCK: LOCK };
 })(window);
