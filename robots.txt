@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bijo8833-netizen.github.io/dalbit-fortune/sitemap.xml
+Sitemap: https://fortune.milkyway7.com/sitemap.xml
