@@ -209,3 +209,9 @@ dialog.pay::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 
 /* 유료 판매 준비 중: html에 sales-open이 없으면 유료 부분을 숨김 (assets/products.js 의 SALES_OPEN 으로 켜고 끔) */
 html:not(.sales-open) :is(a[href^="premium.html"],a[href="terms.html#refund"],.upsell,.locked,section[aria-labelledby="prem-h"],.tag.p,.biz,.paid-only){display:none!important}
+/* 주역점 */
+.hexhead{display:flex;gap:16px;align-items:center;margin:6px 0 10px}
+.hexhead h2{margin:0}
+.hexsvg{width:110px;flex:none}
+#build .hexsvg{width:150px;margin:8px auto;display:block}
+@media(max-width:480px){.hexhead{flex-direction:column;align-items:flex-start}}

@@ -99,6 +99,20 @@
       pts.forEach(function (p, i) { s += star(p[0], p[1], i === 3 ? 7 : 4); });
       return svg(s);
     },
+    iching: function () { // 여섯 줄 괘 (지천태)
+      var s = glow() + ring(50, .8, .35), lines = [1, 1, 1, 0, 0, 0];
+      lines.forEach(function (yang, i) { var y = 88 - i * 12;
+        s += yang ? '<rect x="34" y="' + y + '" width="52" height="6" rx="2" fill="url(#gg)"/>' :
+          '<rect x="34" y="' + y + '" width="22" height="6" rx="2" fill="url(#gg)"/><rect x="64" y="' + y + '" width="22" height="6" rx="2" fill="url(#gg)"/>'; });
+      return svg(s + star(98, 24, 4) + star(22, 30, 3));
+    },
+    tojeong: function () { // 두루마리와 붉은 도장
+      return svg(glow() + '<rect x="30" y="26" width="60" height="70" rx="4" fill="' + INK + '" stroke="url(#gg)" stroke-width="1.4"/>' +
+        '<rect x="24" y="20" width="72" height="9" rx="4.5" fill="url(#gg)"/><rect x="24" y="93" width="72" height="9" rx="4.5" fill="url(#gg)"/>' +
+        '<text x="60" y="58" text-anchor="middle" font-family="Noto Serif KR,serif" font-size="17" fill="' + G + '">土亭</text>' +
+        '<rect x="64" y="66" width="18" height="18" rx="2" fill="#b6443a" opacity=".9"/><text x="73" y="79" text-anchor="middle" font-family="Noto Serif KR,serif" font-size="10" fill="#fff3d6">秘</text>' +
+        '<path d="M40 70h18M40 78h18M40 86h12" stroke="url(#gg)" stroke-width="1" opacity=".6"/>' + star(102, 30, 3));
+    },
     premium: function () { // 열쇠 구멍이 있는 봉인
       return svg(glow() + ring(36, 2) + ticks(36, 42, 36, .8) +
         '<circle cx="60" cy="54" r="7" fill="url(#gg)"/><path d="M56 58 L52 76 H68 L64 58Z" fill="url(#gg)"/>' + star(92, 24, 5) + star(26, 92, 4));
